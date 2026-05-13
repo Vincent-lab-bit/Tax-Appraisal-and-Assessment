@@ -195,7 +195,17 @@ export function AssessmentDetailModal({ assessment, isOpen, onClose, onEdit }: A
             </button>
             <button
               onClick={() => printAssessmentNotice(assessment)}
-              className="px-4 py-2 bg-green-700 text-white rounded-lg hover:bg-green-800 transition-colors"
+              className={`px-4 py-2 bg-green-700 text-white rounded-lg transition-colors ${
+                (window as any).__activeTab === 4
+                  ? 'hover:bg-green-800'
+                  : 'opacity-50 cursor-not-allowed hover:bg-green-700'
+              }`}
+              disabled={!(window as any).__activeTab === 4}
+              title={
+                (window as any).__activeTab === 4
+                  ? 'Generate Notice of Assessment'
+                  : 'Generate Notice is available only on “Summary & Assessment”'
+              }
             >
               Print Notice
             </button>
