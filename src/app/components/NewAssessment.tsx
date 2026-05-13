@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Save, Printer, Calculator } from 'lucide-react';
 
-import { printAssessmentForm } from '../utils/printFunctions';
+import { printAssessmentForm, printAssessmentNotice } from '../utils/printFunctions';
+
 import { PropertyInformation } from './assessment-tabs/PropertyInformation';
 import { LocationBoundaries } from './assessment-tabs/LocationBoundaries';
 import { LandAppraisal } from './assessment-tabs/LandAppraisal';
@@ -11,6 +12,12 @@ import { createAssessmentDraft, fetchAssessmentById, updateAssessment } from '..
 
 export function NewAssessment() {
   const [activeTab, setActiveTab] = useState(0);
+
+  useEffect(() => {
+    // Used by AssessmentDetailModal to enable actions only on specific steps.
+    (window as any).__activeTab = activeTab;
+  }, [activeTab]);
+
 
   // Edit flow: set by AssessmentDetailModal via window.__editTdId
   const [currentTdId, setCurrentTdId] = useState<string | null>(null);
@@ -251,6 +258,11 @@ export function NewAssessment() {
 
 
 
+  const canGenerateNotice =
+    // Enable notice generation when user is on the Summary & Assessment tab.
+    (window as any).__activeTab === 4 || activeTab === 4;
+
+
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
@@ -259,6 +271,7 @@ export function NewAssessment() {
           <p className="text-gray-600">Digital Assessment Form - Complete all sections to generate assessment</p>
         </div>
       </div>
+
 
       {/* Tab Navigation */}
       <div className="bg-white rounded-lg shadow-sm">
@@ -301,13 +314,29 @@ export function NewAssessment() {
               <Save className="w-4 h-4" />
               Save Draft
             </button>
-            <button
-              onClick={handleComputeAssessment}
-              className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-            >
-              <Calculator className="w-4 h-4" />
-              Compute Assessment
-            </button>
+            <div className="flex items-center gap-3">
+              <button
+                onClick={handleComputeAssessment}
+                className="flex items-center gap-2 px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
+              >
+                <Calculator className="w-4 h-4" />
+                Compute Assessment
+              </button>
+
+              <button
+                onClick={() => printAssessmentNotice(buildPayload() as any)}
+                disabled={false}
+                title={'Generate Notice of Assessment'}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg border transition-colors ${
+                  canGenerateNotice
+                    ? 'bg-green-700 border-green-700 text-white hover:bg-green-800'
+                    : 'bg-green-700 border-green-700 text-white hover:bg-green-800'
+                }`}
+              >
+                <Printer className="w-4 h-4" />
+                Generate Notice
+              </button>
+            </div>
 
             <button
               onClick={() => printAssessmentForm(formData)}
@@ -316,6 +345,7 @@ export function NewAssessment() {
               <Printer className="w-4 h-4" />
               Print
             </button>
+
           </div>
         </div>
       </div>
