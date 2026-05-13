@@ -8,10 +8,7 @@ export function PropertyInformation({ formData, setFormData }: PropertyInformati
     setFormData({ ...formData, [field]: value });
   };
 
-  const generatePIN = () => {
-    const pin = `${String(Math.floor(Math.random() * 99)).padStart(2, '0')}-${String(Math.floor(Math.random() * 999)).padStart(3, '0')}-${String(Math.floor(Math.random() * 99)).padStart(2, '0')}-${String(Math.floor(Math.random() * 999)).padStart(3, '0')}-${String(Math.floor(Math.random() * 999)).padStart(3, '0')}-${String(Math.floor(Math.random() * 9999)).padStart(4, '0')}`;
-    handleChange('pin', pin);
-  };
+
 
   return (
     <div className="space-y-6">
@@ -41,14 +38,9 @@ export function PropertyInformation({ formData, setFormData }: PropertyInformati
                 className="flex-1 px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-green-500"
                 required
               />
-              <button
-                onClick={generatePIN}
-                className="px-4 py-2 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors"
-              >
-                Generate
-              </button>
             </div>
           </div>
+
 
           <div>
             <label className="block text-sm mb-2">OCT/TCT No.</label>
@@ -130,10 +122,10 @@ export function PropertyInformation({ formData, setFormData }: PropertyInformati
         </div>
       </div>
 
-      <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+          <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
         <p className="text-sm text-blue-800">
-          <strong>Note:</strong> Fields marked with <span className="text-red-500">*</span> are required. 
-          The PIN can be auto-generated or manually entered. Ensure ARP and PIN are unique.
+          <strong>Note:</strong> Fields marked with <span className="text-red-500">*</span> are required.
+          Please enter the PIN manually. Ensure ARP and PIN are unique.
         </p>
       </div>
     </div>
